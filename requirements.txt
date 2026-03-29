@@ -1,0 +1,13 @@
+pandas
+numpy
+scikit-learn
+catboost
+lightgbm
+xgboost
+optuna
+matplotlib
+seaborn
+shap
+category_encoders
+feature-engine
+scipy
