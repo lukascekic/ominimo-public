@@ -81,6 +81,32 @@ presentation/
 
 ---
 
+## From Predictions to Business Strategy
+
+The model outputs aren't just competition predictions, we used them to simulate how Ominimo should actually price its own policies.
+
+### Monte Carlo Pricing Simulation
+
+Our predictions have uncertainty (~8 EUR MAE). A naive approach would set prices based on point estimates and risk being wrong. Instead, we ran a **Monte Carlo simulation** (500 iterations × 50,000 customers = 25M simulations):
+
+1. For each customer, sample 500 possible competitor price sets by adding Gaussian noise scaled to our prediction error
+2. For each scenario, test whether Ominimo wins the customer under a given pricing strategy
+3. Aggregate win rates and revenue across all scenarios
+
+This produces **robust estimates that account for prediction uncertainty**, not just best-case-scenario numbers.
+
+### 5 Strategies Compared
+
+| Strategy | Win Rate | Revenue/Customer | Total Revenue |
+|----------|----------|-----------------|---------------|
+| Price Leader | 35.7% | €120 | €24.6M |
+| Coverage-Aware | 33.3% | €126 | €22.7M |
+| Smart Second | 19.2% | €148 | €15.3M |
+| Selective Challenger | 31.8% | €115 | €19.8M |
+
+
+---
+
 ## Key Findings
 
 **TimeSeriesSplit is critical.** The training data covers 4 weeks, with test data from weeks 5–6. Using KFold ignores temporal structure and causes a +31% CV-LB gap (CV looks better than actual performance). TimeSeriesSplit simulates real deployment conditions and gives a reliable -3% gap.
